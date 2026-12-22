@@ -234,26 +234,99 @@ header .wrap{height:100%;display:flex;align-items:center;justify-content:space-b
  html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* Final product-quality pass: stronger composition, legibility and interface states */
+.skip-link{position:fixed;z-index:100;left:16px;top:12px;transform:translateY(-160%);background:var(--dark);color:#fff;padding:12px 16px;border-radius:2px;font-size:12px}
+.skip-link:focus{transform:translateY(0)}
+.hero{min-height:650px}
+.hero:after{content:"FIELD NOTES  /  SOLANA";position:absolute;right:0;top:42px;color:#999589;font:8px var(--mono);letter-spacing:.16em;writing-mode:vertical-rl}
+.hero-copy{position:relative;padding-left:2px}
+.hero h1{max-width:570px}
+.hero-lead{font-size:14px;line-height:1.9}
+.hero-proof{gap:21px}
+.product{isolation:isolate}
+.product:before{content:"";position:absolute;z-index:-1;inset:38px -25px -22px 36px;border:1px solid #c8c0b2;border-radius:3px}
+.product:after{content:"";position:absolute;z-index:-1;right:-9px;top:58px;width:6px;height:6px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 5px #b6573917}
+.desk{box-shadow:0 34px 80px #28271f24,0 3px 9px #28271f12}
+.desk-bar{height:52px}
+.desk-inner{min-height:405px}
+.desk-main{padding:22px 21px 17px}
+.metric{min-height:88px;display:flex;flex-direction:column;justify-content:center}
+.metric strong{font-size:15px;letter-spacing:-.035em}
+.metric em{font-size:8px}
+.chart{height:118px}
+.widget{padding:13px}
+.signal{font-size:8px}
+.desk-tab{min-height:39px}
+.desk-tab[aria-selected=true]{box-shadow:inset 2px 0 0 var(--rust2)}
+.desk-tab:focus-visible{outline:2px solid #e0a087;outline-offset:1px}
+.demo{background:#6f4b3922}
+.trustbar{padding:23px 0}
+.trust-item{min-height:26px}
+.section-head{position:relative}
+.section-head:after{content:"FIELD GUIDE  /  01";position:absolute;right:0;top:-25px;color:#999589;font:8px var(--mono);letter-spacing:.13em}
+.cap-main{min-height:400px}
+.cap-main h3{max-width:390px;font-size:clamp(40px,4.1vw,56px)}
+.cap-card{min-height:190px}
+.cap-mini h4{font-size:14px}
+.step{min-height:180px}
+.step-no{display:flex;align-items:center;gap:10px}
+.step-no:after{content:"";height:1px;width:30px;background:#c2bbae}
+.report{box-shadow:0 28px 65px #181c1810}
+.report-head{min-height:48px}
+.status-tag{background:var(--rust-pale)}
+.faq-q{min-height:64px}
+.faq-q:hover{color:var(--rust)}
+.footer{font-size:8px}
+@media(min-width:761px){
+ .hero-copy{padding-right:8px}
+ .hero h1{font-size:clamp(76px,7.2vw,106px)}
+ .product{transform:translateY(10px)}
+ .cap-main{padding:38px}
+}
+@media(max-width:760px){
+ .hero{min-height:0}
+ .hero:after{display:none}
+ .product:before{inset:22px -8px -10px 14px}
+ .desk-inner{min-height:0}
+ .desk-main{padding:14px 10px}
+ .metric{min-height:67px}
+ .metric strong{font-size:10px}
+ .metric em{font-size:6px}
+ .chart{height:68px}
+ .signal{font-size:7px}
+ .section-head:after{position:static;display:block;margin-top:15px}
+ .cap-main{min-height:320px}
+ .cap-card{min-height:0}
+ .step{min-height:170px}
+}
+@media(max-width:390px){
+ .desk-heading h2{font-size:10px}
+ .desk-heading p{font-size:6px}
+ .metric{min-height:60px}
+}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <div class="topline"><div class="wrap"><span><strong>GHOSTKEY / SOLANA SECURITY RESEARCH</strong> &nbsp;·&nbsp; PUBLIC DATA / CLEAR CONTEXT / INDEPENDENT RESEARCH</span><span><a href="https://demonfuel14-prog.github.io/GhostKey-Security/">OPEN THE APP ↗</a></span></div></div>
-<header><div class="wrap"><a class="brand" href="#top" aria-label="GhostKey home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 6v5.8c0 4.7-3.3 7.8-8 9.5-4.7-1.7-8-4.8-8-9.5V6l8-3.2Z"/><path d="m8.3 12.2 2.3 2.3 5.2-5.3"/></svg></span><span>GHOSTKEY<small>SECURITY INTELLIGENCE</small></span></a><nav class="nav" id="nav"><a href="#capabilities">Capabilities</a><a href="#workflow">How it works</a><a href="#principles">Our approach</a><a href="#faq">FAQ</a><a class="nav-cta" href="https://demonfuel14-prog.github.io/GhostKey-Security/">Launch GhostKey ↗</a></nav><button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU +</button></div></header>
-<main id="top">
+<header><div class="wrap"><a class="brand" href="#top" aria-label="GhostKey home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 6v5.8c0 4.7-3.3 7.8-8 9.5-4.7-1.7-8-4.8-8-9.5V6l8-3.2Z"/><path d="m8.3 12.2 2.3 2.3 5.2-5.3"/></svg></span><span>GHOSTKEY<small>SECURITY INTELLIGENCE</small></span></a><nav class="nav" id="nav" aria-label="Primary navigation"><a href="#capabilities">Capabilities</a><a href="#workflow">How it works</a><a href="#principles">Our approach</a><a href="#faq">FAQ</a><a class="nav-cta" href="https://demonfuel14-prog.github.io/GhostKey-Security/">Launch GhostKey ↗</a></nav><button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU +</button></div></header>
+<main id="main-content">
 <section class="hero wrap">
 <div class="hero-copy reveal"><div class="kicker">Solana security, without the noise</div><h1>Read beyond<br>the <span>ticker.</span></h1><p class="hero-lead">The chart shows the move. GhostKey helps you inspect what sits underneath it — token authorities, holder concentration, liquidity and public wallet activity — in one focused research workspace.</p><div class="actions"><a class="btn primary" href="https://demonfuel14-prog.github.io/GhostKey-Security/">Explore GhostKey <span class="arrow">↗</span></a><a class="btn ghost" href="#capabilities">Explore the toolkit <span class="arrow">↓</span></a></div><div class="hero-proof"><span><i></i> NO WALLET CONNECTION</span><span><i></i> PUBLIC DATA</span><span><i></i> EVIDENCE FIRST</span></div></div>
 <div class="product reveal"><div class="product-label"><span>PRODUCT PREVIEW / 001</span><span>PRODUCT WALKTHROUGH</span></div><div class="desk">
 <div class="desk-bar"><div class="desk-brand"><i>G</i> GHOSTKEY / RESEARCH DESK</div><div class="desk-status">SOLANA / MAINNET</div></div>
-<div class="desk-inner"><aside class="desk-side"><div class="side-label">RESEARCH TOOLS</div>
-<button class="desk-tab" type="button" data-view="token" aria-selected="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3.5h12v9H2zM5 6h6M5 9h3"/></svg>Token scan</button>
-<button class="desk-tab" type="button" data-view="wallet" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.5"/><path d="M3 13c.5-2.1 2.2-3.2 5-3.2s4.5 1.1 5 3.2"/></svg>Wallet lookup</button>
-<button class="desk-tab" type="button" data-view="market" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m2 12 3-4 2.5 2 5-6L14 5"/></svg>Market data</button>
-<button class="desk-tab" type="button" data-view="holders" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="5" cy="5" r="2"/><circle cx="11.5" cy="5.5" r="1.7"/><path d="M1.8 13c.4-2.1 1.5-3.2 3.3-3.2s2.9 1.1 3.3 3.2M9 10.5c2.8-.8 4.8.2 5.2 2.5"/></svg>Holder view</button>
-<div class="side-note">PUBLIC-CHAIN RESEARCH<br>ILLUSTRATIVE PREVIEW<br>NO LIVE QUERY RUNNING</div></aside>
-<div class="desk-main"><div class="desk-heading"><div><h2 id="viewTitle">Token investigation</h2><p id="viewSubtitle">Inspect controls and ownership signals</p></div><span class="demo">DEMO DATA</span></div>
-<div class="mint"><span id="addressLabel">TOKEN MINT ADDRESS</span><b>PASTE ADDRESS ↗</b></div>
+<div class="desk-inner"><aside class="desk-side"><div class="side-label">RESEARCH TOOLS</div><div class="desk-tabs" role="tablist" aria-label="Research preview">
+<button class="desk-tab" type="button" data-view="token" id="tab-token" role="tab" aria-controls="desk-panel" aria-selected="true" tabindex="0"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3.5h12v9H2zM5 6h6M5 9h3"/></svg>Token scan</button>
+<button class="desk-tab" type="button" data-view="wallet" id="tab-wallet" role="tab" aria-controls="desk-panel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.5"/><path d="M3 13c.5-2.1 2.2-3.2 5-3.2s4.5 1.1 5 3.2"/></svg>Wallet lookup</button>
+<button class="desk-tab" type="button" data-view="market" id="tab-market" role="tab" aria-controls="desk-panel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m2 12 3-4 2.5 2 5-6L14 5"/></svg>Market data</button>
+<button class="desk-tab" type="button" data-view="holders" id="tab-holders" role="tab" aria-controls="desk-panel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="5" cy="5" r="2"/><circle cx="11.5" cy="5.5" r="1.7"/><path d="M1.8 13c.4-2.1 1.5-3.2 3.3-3.2s2.9 1.1 3.3 3.2M9 10.5c2.8-.8 4.8.2 5.2 2.5"/></svg>Holder view</button>
+</div><div class="side-note">PUBLIC-CHAIN RESEARCH<br>ILLUSTRATIVE PREVIEW<br>SAMPLE VALUES / NO LIVE QUERY</div></aside>
+<div class="desk-main" id="desk-panel" role="tabpanel" aria-labelledby="tab-token"><div class="desk-heading"><div><h2 id="viewTitle">Token investigation</h2><p id="viewSubtitle">Inspect controls and ownership signals</p></div><span class="demo">SAMPLE WORKSPACE</span></div>
+<div class="mint"><span id="addressLabel">TOKEN MINT ADDRESS</span><b>ILLUSTRATIVE ADDRESS</b></div>
 <div class="metrics" id="metrics"><div class="metric"><small>01 / TOKEN SETTINGS</small><strong>Authorities</strong><em>Mint + freeze status</em></div><div class="metric"><small>02 / OWNERSHIP</small><strong>Largest accounts</strong><em>Concentration snapshot</em></div><div class="metric"><small>03 / MARKET</small><strong>Pair liquidity</strong><em>Available pool data</em></div></div>
-<div class="desk-lower"><div class="widget"><div class="widget-head"><span id="chartTitle">OWNERSHIP DISTRIBUTION</span><span>ILLUSTRATIVE</span></div><svg class="chart" viewBox="0 0 320 100" preserveAspectRatio="none" role="img" aria-label="Illustrative chart representing on-chain research data"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#75e0b4" stop-opacity=".25"/><stop offset="1" stop-color="#75e0b4" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><line x1="0" y1="20" x2="320" y2="20"/><line x1="0" y1="50" x2="320" y2="50"/><line x1="0" y1="80" x2="320" y2="80"/></g><path id="chartArea" class="chart-area" d="M0 74 C22 69 32 47 54 53 S88 64 108 39 S143 28 164 43 S195 30 215 34 S252 16 272 25 S302 13 320 9 L320 100 L0 100Z"/><path id="chartLine" class="chart-line" d="M0 74 C22 69 32 47 54 53 S88 64 108 39 S143 28 164 43 S195 30 215 34 S252 16 272 25 S302 13 320 9"/><circle id="chartDot" class="chart-dot" cx="320" cy="9" r="3.5"/></svg><div class="chart-foot"><span id="chartLeft">LARGEST TOKEN ACCOUNTS</span><span id="chartRight">CONCENTRATION</span></div></div>
+<div class="desk-lower"><div class="widget"><div class="widget-head"><span id="chartTitle">OWNERSHIP DISTRIBUTION</span><span>ILLUSTRATIVE</span></div><svg class="chart" viewBox="0 0 320 100" preserveAspectRatio="none" role="img" aria-label="Illustrative chart representing on-chain research data"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d17b5d" stop-opacity=".28"/><stop offset="1" stop-color="#d17b5d" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><line x1="0" y1="20" x2="320" y2="20"/><line x1="0" y1="50" x2="320" y2="50"/><line x1="0" y1="80" x2="320" y2="80"/></g><path id="chartArea" class="chart-area" d="M0 74 C22 69 32 47 54 53 S88 64 108 39 S143 28 164 43 S195 30 215 34 S252 16 272 25 S302 13 320 9 L320 100 L0 100Z"/><path id="chartLine" class="chart-line" d="M0 74 C22 69 32 47 54 53 S88 64 108 39 S143 28 164 43 S195 30 215 34 S252 16 272 25 S302 13 320 9"/><circle id="chartDot" class="chart-dot" cx="320" cy="9" r="3.5"/></svg><div class="chart-foot"><span id="chartLeft">LARGEST TOKEN ACCOUNTS</span><span id="chartRight">CONCENTRATION</span></div></div>
 <div class="widget"><div class="widget-head"><span>RESEARCH CHECKS</span><span>OVERVIEW</span></div><div id="signals"><div class="signal"><span>Mint authority</span><b>INSPECT</b></div><div class="signal"><span>Freeze authority</span><b>VERIFY</b></div><div class="signal"><span>Holder accounts</span><b>REVIEW</b></div></div></div></div>
 <div class="desk-foot"><span>CONCEPTUAL INTERFACE</span><strong>NOT LIVE SCAN RESULTS</strong></div>
 </div></div></div><div class="product-caption"><span>GHOSTKEY / INTERFACE STUDY</span><span>SELECT A TOOL TO PREVIEW IT</span></div></div>
@@ -263,8 +336,9 @@ header .wrap{height:100%;display:flex;align-items:center;justify-content:space-b
 <div class="cap-grid reveal"><article class="cap-main"><div class="cap-index">01 / TOKEN INTELLIGENCE</div><div><h3>Understand the controls behind the token.</h3><p>Inspect mint and freeze authority directly from supported mint-account data, then review the largest token accounts for a clearer ownership snapshot.</p></div><div class="cap-bottom"><span>AUTHORITIES / HOLDERS / TOKEN SETTINGS</span><b>↗</b></div></article>
 <div class="cap-side"><article class="cap-card"><div class="cap-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="10" cy="6" r="3"/><path d="M3.5 17c.7-3 2.8-4.7 6.5-4.7s5.8 1.7 6.5 4.7"/></svg></div><div><h3>Wallet intelligence</h3><p>Look up public wallet balances and recent signature activity. Follow the public trail without connecting your own wallet.</p><small>02 / PUBLIC WALLET RESEARCH</small></div></article>
 <article class="cap-card"><div class="cap-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M2 15.5 6 10l3 2.5L16.5 4 18 5.5"/><path d="M13 4h5v5"/></svg></div><div><h3>Liquidity & market context</h3><p>Review available pair liquidity and 24-hour volume using market data sources. Understand what the visible pool data can — and cannot — tell you.</p><small>03 / MARKET STRUCTURE</small></div></article></div></div>
-<div class="cap-strip reveal"><article class="cap-mini"><small>04 / RESEARCH HISTORY</small><h4>Keep your work organized</h4><p>Return to previous scans and keep a record of the addresses you have investigated.</p></article><article class="cap-mini"><small>05 / WATCHLIST</small><h4>Keep an eye on addresses</h4><p>Use the app's watchlist tools to keep selected research targets close at hand.</p></article><article class="cap-mini"><small>06 / REPORTING</small><h4>Bring the findings together</h4><p>Review the available security signals in a clearer, more structured research view.</p></article></div>
-</div></section>
+<div class="cap-strip reveal"><article class="cap-mini"><small>04 / RESEARCH HISTORY</small><h4>Keep your work organized</h4><p>Return to previous scans and keep a record of the addresses you have investigated.</p></article><article class="cap-mini"><small>05 / WATCHLIST</small><h4>Keep an eye on addresses</h4><p>Use the app's watchlist tools to keep selected research targets close at hand.</p></article><article class="cap-mini"><small>06 / WALLET & WHALE ACTIVITY</small><h4>Follow public activity</h4><p>Review notable wallet behavior and large-holder movements where the available data supports it.</p></article></div>
+<article class="cap-mini"><small>07 / DEVELOPER RESEARCH</small><h4>Inspect connected activity</h4><p>Review available developer-wallet signals and related public activity as part of a wider investigation.</p></article></div>
+ </div></section>
 <section class="workflow" id="workflow"><div class="wrap"><div class="workflow-head reveal"><div class="workflow-title"><div class="kicker">A repeatable process</div><h2>From address<br>to <em>understanding.</em></h2></div><p>Good research is a sequence, not a single score. Start with a public address, inspect what is available, then verify the details that matter.</p></div>
 <div class="steps reveal"><article class="step"><div class="step-no">01 / INPUT</div><h3>Start with an address</h3><p>Enter a Solana token mint or public wallet address. No wallet connection is needed for public-data research.</p></article><article class="step"><div class="step-no">02 / INSPECT</div><h3>Read the signals</h3><p>Review authority settings, largest token accounts, pair liquidity and wallet activity where supported.</p></article><article class="step"><div class="step-no">03 / CONNECT</div><h3>Build the context</h3><p>Use the available research views to connect token details with public wallet and market information.</p></article><article class="step"><div class="step-no">04 / VERIFY</div><h3>Make your own call</h3><p>Confirm important findings independently. Treat a scan as a starting point, not a final verdict.</p></article></div>
 </div></section>
@@ -287,14 +361,14 @@ const nav=document.getElementById('nav'),menu=document.getElementById('menu');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +'});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +'}));
 const views={
-token:{title:'Token investigation',subtitle:'Inspect controls and ownership signals',address:'TOKEN MINT ADDRESS',chart:'OWNERSHIP DISTRIBUTION',left:'LARGEST TOKEN ACCOUNTS',right:'CONCENTRATION',metrics:[['01 / TOKEN SETTINGS','Authorities','Mint + freeze status'],['02 / OWNERSHIP','Largest accounts','Concentration snapshot'],['03 / MARKET','Pair liquidity','Available pool data']],signals:[['Mint authority','INSPECT'],['Freeze authority','VERIFY'],['Holder accounts','REVIEW']],line:'M0 74 C22 69 32 47 54 53 S88 64 108 39 S143 28 164 43 S195 30 215 34 S252 16 272 25 S302 13 320 9'},
-wallet:{title:'Wallet investigation',subtitle:'Review public balance and signature activity',address:'PUBLIC WALLET ADDRESS',chart:'PUBLIC ACTIVITY',left:'RECENT SIGNATURES',right:'WALLET HISTORY',metrics:[['01 / ACCOUNT','Balance','Public account data'],['02 / ACTIVITY','Signatures','Recent transactions'],['03 / CONTEXT','Address','Solana account']],signals:[['Public balance','LOOK UP'],['Recent signatures','REVIEW'],['Account history','EXPLORE']],line:'M0 76 C18 76 25 62 42 62 S63 28 82 42 S106 42 123 55 S149 21 169 30 S193 66 212 47 S240 49 258 24 S293 42 320 14'},
-market:{title:'Market investigation',subtitle:'Review available pair and liquidity data',address:'TOKEN MINT OR PAIR ADDRESS',chart:'MARKET ACTIVITY',left:'AVAILABLE PAIR DATA',right:'MARKET CONTEXT',metrics:[['01 / PAIRS','Pair data','Available markets'],['02 / LIQUIDITY','Pool depth','Visible liquidity'],['03 / VOLUME','24-hour volume','Reported activity']],signals:[['Pair liquidity','REVIEW'],['24-hour volume','COMPARE'],['Market source','VERIFY']],line:'M0 53 C20 45 30 67 50 61 S73 30 93 40 S113 65 132 57 S154 36 173 42 S194 17 215 30 S242 58 260 45 S294 27 320 21'},
-holders:{title:'Holder investigation',subtitle:'Explore largest token-account balances',address:'TOKEN MINT ADDRESS',chart:'LARGEST TOKEN ACCOUNTS',left:'ACCOUNT RANKING',right:'SUPPLY SNAPSHOT',metrics:[['01 / HOLDERS','Largest accounts','Top account balances'],['02 / DISTRIBUTION','Concentration','Ownership snapshot'],['03 / CONTEXT','Token supply','Available account data']],signals:[['Largest accounts','INSPECT'],['Concentration','REVIEW'],['Ownership context','VERIFY']],line:'M0 19 C24 23 30 27 52 35 S78 38 98 44 S128 49 147 54 S178 60 199 67 S235 70 256 77 S293 83 320 89'}
+token:{title:'Token investigation',subtitle:'Inspect controls and ownership signals',address:'TOKEN MINT ADDRESS',chart:'OWNERSHIP DISTRIBUTION',left:'LARGEST TOKEN ACCOUNTS',right:'CONCENTRATION',metrics:[['01 / TOKEN SETTINGS','Revoked','Mint + freeze status'],['02 / OWNERSHIP','38.4%','Illustrative top 10'],['03 / MARKET','$184.2K','Sample pair liquidity']],signals:[['Mint authority','INSPECT'],['Freeze authority','VERIFY'],['Holder accounts','REVIEW']],line:'M0 74 C22 69 32 47 54 53 S88 64 108 39 S143 28 164 43 S195 30 215 34 S252 16 272 25 S302 13 320 9'},
+wallet:{title:'Wallet investigation',subtitle:'Review public balance and signature activity',address:'PUBLIC WALLET ADDRESS',chart:'PUBLIC ACTIVITY',left:'RECENT SIGNATURES',right:'WALLET HISTORY',metrics:[['01 / ACCOUNT','12.84 SOL','Illustrative balance'],['02 / ACTIVITY','246','Sample signatures'],['03 / CONTEXT','Active','Example account state']],signals:[['Public balance','LOOK UP'],['Recent signatures','REVIEW'],['Account history','EXPLORE']],line:'M0 76 C18 76 25 62 42 62 S63 28 82 42 S106 42 123 55 S149 21 169 30 S193 66 212 47 S240 49 258 24 S293 42 320 14'},
+market:{title:'Market investigation',subtitle:'Review available pair and liquidity data',address:'TOKEN MINT OR PAIR ADDRESS',chart:'MARKET ACTIVITY',left:'AVAILABLE PAIR DATA',right:'MARKET CONTEXT',metrics:[['01 / PAIRS','03','Sample markets'],['02 / LIQUIDITY','$184.2K','Illustrative pool depth'],['03 / VOLUME','$62.7K','Sample 24-hour volume']],signals:[['Pair liquidity','REVIEW'],['24-hour volume','COMPARE'],['Market source','VERIFY']],line:'M0 53 C20 45 30 67 50 61 S73 30 93 40 S113 65 132 57 S154 36 173 42 S194 17 215 30 S242 58 260 45 S294 27 320 21'},
+holders:{title:'Holder investigation',subtitle:'Explore largest token-account balances',address:'TOKEN MINT ADDRESS',chart:'LARGEST TOKEN ACCOUNTS',left:'ACCOUNT RANKING',right:'SUPPLY SNAPSHOT',metrics:[['01 / HOLDERS','1,284','Illustrative accounts'],['02 / DISTRIBUTION','38.4%','Sample top 10 share'],['03 / CONTEXT','1.0B','Example token supply']],signals:[['Largest accounts','INSPECT'],['Concentration','REVIEW'],['Ownership context','VERIFY']],line:'M0 19 C24 23 30 27 52 35 S78 38 98 44 S128 49 147 54 S178 60 199 67 S235 70 256 77 S293 83 320 89'}
 };
 const tabs=[...document.querySelectorAll('.desk-tab')],chartLine=document.getElementById('chartLine'),chartArea=document.getElementById('chartArea'),chartDot=document.getElementById('chartDot');
-function selectView(key){const v=views[key];if(!v)return;tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.view===key)));document.getElementById('viewTitle').textContent=v.title;document.getElementById('viewSubtitle').textContent=v.subtitle;document.getElementById('addressLabel').textContent=v.address;document.getElementById('chartTitle').textContent=v.chart;document.getElementById('chartLeft').textContent=v.left;document.getElementById('chartRight').textContent=v.right;document.getElementById('metrics').innerHTML=v.metrics.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>'+x[2]+'</em></div>').join('');document.getElementById('signals').innerHTML=v.signals.map(x=>'<div class="signal"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');chartLine.setAttribute('d',v.line);chartArea.setAttribute('d',v.line+' L320 100 L0 100Z');const m=v.line.match(/320 ([0-9.]+)/);chartDot.setAttribute('cy',m?m[1]:'20')}
-tabs.forEach(t=>t.addEventListener('click',()=>selectView(t.dataset.view)));
+function selectView(key){const v=views[key];if(!v)return;tabs.forEach(t=>{const active=t.dataset.view===key;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});document.getElementById('desk-panel').setAttribute('aria-labelledby','tab-'+key);document.getElementById('viewTitle').textContent=v.title;document.getElementById('viewSubtitle').textContent=v.subtitle;document.getElementById('addressLabel').textContent=v.address;document.getElementById('chartTitle').textContent=v.chart;document.getElementById('chartLeft').textContent=v.left;document.getElementById('chartRight').textContent=v.right;document.getElementById('metrics').innerHTML=v.metrics.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>'+x[2]+'</em></div>').join('');document.getElementById('signals').innerHTML=v.signals.map(x=>'<div class="signal"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');chartLine.setAttribute('d',v.line);chartArea.setAttribute('d',v.line+' L320 100 L0 100Z');const m=v.line.match(/320 ([0-9.]+)/);chartDot.setAttribute('cy',m?m[1]:'20')}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectView(t.dataset.view));t.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();let n=i;if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(i+1)%tabs.length;else n=(i-1+tabs.length)%tabs.length;tabs[n].focus();selectView(tabs[n].dataset.view);});});
 document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{const item=b.closest('.faq-item'),open=item.classList.toggle('open');b.setAttribute('aria-expanded',String(open))}));
 if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 </script>
