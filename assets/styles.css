@@ -172,3 +172,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #9be7
  .signal-float-a{top:13%}.signal-float-b{bottom:14%}
 }
 @media(prefers-reduced-motion:reduce){.orbit-two{animation:none}}
+
+/* Small-control and shared-report finishing details */
+.history-item .btn{padding:7px 10px;font-size:9px}
+.watch-controls .btn{min-height:36px}
+.btn:focus-visible,.tab-btn:focus-visible{outline:2px solid #9be7c5;outline-offset:3px}
+.shared-report{white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto;margin:10px 0 0;color:#d6e5dc;font:10px/1.75 var(--mono)}
