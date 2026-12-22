@@ -59,7 +59,12 @@ function selectView(key) {
     tab.tabIndex = active ? 0 : -1;
   });
   const panel = document.getElementById('desk-panel');
-  if (panel) panel.setAttribute('aria-labelledby', 'tab-' + key);
+  if (panel) {
+    panel.setAttribute('aria-labelledby', 'tab-' + key);
+    panel.classList.remove('view-changing');
+    void panel.offsetWidth;
+    panel.classList.add('view-changing');
+  }
   const setText = (id, value) => {
     const node = document.getElementById(id);
     if (node) node.textContent = value;
@@ -121,4 +126,30 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
 } else {
   document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+}
+
+
+// Subtle pointer-depth response inspired by interactive card libraries.
+// It is deliberately restrained and disabled for touch and reduced-motion users.
+const previewDesk = document.querySelector('.desk');
+const canTiltPreview = window.matchMedia &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  !reduceMotion;
+if (previewDesk && canTiltPreview) {
+  previewDesk.classList.add('tilt-enabled');
+  previewDesk.addEventListener('pointermove', event => {
+    const rect = previewDesk.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    previewDesk.style.setProperty('--tilt-x', ((x - .5) * 2.1).toFixed(2) + 'deg');
+    previewDesk.style.setProperty('--tilt-y', ((.5 - y) * 1.6).toFixed(2) + 'deg');
+    previewDesk.style.setProperty('--spot-x', (x * 100).toFixed(1) + '%');
+    previewDesk.style.setProperty('--spot-y', (y * 100).toFixed(1) + '%');
+  });
+  previewDesk.addEventListener('pointerleave', () => {
+    previewDesk.style.setProperty('--tilt-x', '0deg');
+    previewDesk.style.setProperty('--tilt-y', '0deg');
+    previewDesk.style.setProperty('--spot-x', '50%');
+    previewDesk.style.setProperty('--spot-y', '50%');
+  });
 }
