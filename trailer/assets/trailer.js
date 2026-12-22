@@ -18,16 +18,25 @@ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion
 if('IntersectionObserver'in window&&!reduceMotion){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 const orbStage=document.getElementById('orbStage'),orbSystem=document.getElementById('orbSystem');
 if(orbStage&&orbSystem){
- let yaw=-12,pitch=8,dragging=false,lastX=0,lastY=0,activePointer=null;
+ let yaw=-12,pitch=8,dragging=false,lastX=0,lastY=0,activePointer=null,lastFrame=0,spinFrame=0;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const paint=()=>{orbSystem.style.setProperty('--pointer-x',yaw.toFixed(2)+'deg');orbSystem.style.setProperty('--pointer-y',pitch.toFixed(2)+'deg')};
- const stopDrag=event=>{if(!dragging)return;dragging=false;orbStage.classList.remove('is-dragging');if(activePointer!==null&&orbStage.hasPointerCapture(activePointer)){try{orbStage.releasePointerCapture(activePointer)}catch{}}activePointer=null;};
- orbStage.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;dragging=true;activePointer=event.pointerId;lastX=event.clientX;lastY=event.clientY;orbStage.classList.add('is-dragging');orbStage.setPointerCapture(event.pointerId)});
+ const spin=now=>{
+  if(document.hidden||reduceMotion){spinFrame=0;lastFrame=0;return}
+  if(!dragging&&lastFrame){const dt=Math.min(now-lastFrame,40);yaw+=dt*.009;paint()}
+  lastFrame=now;spinFrame=requestAnimationFrame(spin);
+ };
+ const startSpin=()=>{if(!reduceMotion&&!document.hidden&&!spinFrame){lastFrame=0;spinFrame=requestAnimationFrame(spin)}};
+ const stopSpin=()=>{if(spinFrame){cancelAnimationFrame(spinFrame);spinFrame=0}lastFrame=0};
+ const stopDrag=event=>{if(!dragging)return;dragging=false;orbStage.classList.remove('is-dragging');if(activePointer!==null&&orbStage.hasPointerCapture(activePointer)){try{orbStage.releasePointerCapture(activePointer)}catch{}}activePointer=null;startSpin()};
+ orbStage.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;stopSpin();dragging=true;activePointer=event.pointerId;lastX=event.clientX;lastY=event.clientY;orbStage.classList.add('is-dragging');orbStage.setPointerCapture(event.pointerId)});
  orbStage.addEventListener('pointermove',event=>{if(!dragging||event.pointerId!==activePointer)return;const dx=event.clientX-lastX,dy=event.clientY-lastY;lastX=event.clientX;lastY=event.clientY;yaw+=dx*.62;pitch=clamp(pitch-dy*.52,-78,78);paint()});
  orbStage.addEventListener('pointerup',stopDrag);orbStage.addEventListener('pointercancel',stopDrag);
- orbStage.addEventListener('lostpointercapture',()=>{dragging=false;orbStage.classList.remove('is-dragging');activePointer=null});
- orbStage.addEventListener('keydown',event=>{const step=event.shiftKey?18:8;let handled=true;if(event.key==='ArrowLeft')yaw-=step;else if(event.key==='ArrowRight')yaw+=step;else if(event.key==='ArrowUp')pitch=clamp(pitch+step,-78,78);else if(event.key==='ArrowDown')pitch=clamp(pitch-step,-78,78);else if(event.key==='Home'){yaw=-12;pitch=8}else handled=false;if(handled){event.preventDefault();paint()}});
- orbStage.addEventListener('dblclick',()=>{yaw=-12;pitch=8;paint()});paint();
+ orbStage.addEventListener('lostpointercapture',()=>{if(dragging){dragging=false;orbStage.classList.remove('is-dragging');activePointer=null;startSpin()}});
+ orbStage.addEventListener('keydown',event=>{const step=event.shiftKey?18:8;let handled=true;if(event.key==='ArrowLeft')yaw-=step;else if(event.key==='ArrowRight')yaw+=step;else if(event.key==='ArrowUp')pitch=clamp(pitch+step,-78,78);else if(event.key==='ArrowDown')pitch=clamp(pitch-step,-78,78);else if(event.key==='Home'){yaw=-12;pitch=8}else handled=false;if(handled){event.preventDefault();paint();startSpin()}});
+ orbStage.addEventListener('dblclick',()=>{yaw=-12;pitch=8;paint();startSpin()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpin();else startSpin()});
+ paint();startSpin();
 }
 
 const canvas=document.getElementById('particleField'),ctx=canvas&&canvas.getContext?canvas.getContext('2d',{alpha:true}):null;
