@@ -1,136 +1,25 @@
-const nav=document.getElementById('mainNav');
-const menu=document.getElementById('mobileMenu');
-if(nav&&menu){
-  menu.addEventListener('click',()=>{
-    const open=nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded',String(open));
-    menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-  });
-  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded','false');
-    menu.setAttribute('aria-label','Open navigation');
-  }));
-}
-
+const nav=document.getElementById('mainNav'),menu=document.getElementById('mobileMenu');
+if(nav&&menu){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}))}
 const views={
-  token:{
-    title:'Token security scan',subtitle:'Authority and ownership snapshot',
-    label:'TOKEN MINT ADDRESS',address:'7xK...mN4',
-    metrics:[['MINT AUTHORITY','Revoked','Sample token setting'],['TOP 10 ACCOUNTS','38.4%','Illustrative concentration'],['PAIR LIQUIDITY','$184.2K','Sample market snapshot']],
-    chart:'ACCOUNT DISTRIBUTION',note:'Largest token accounts are not necessarily separate beneficial owners.',
-    bars:[['Top 10',38.4],['Next 40',25],['Other',36.6]],
-    checks:[['Mint authority','Revoked','good'],['Freeze authority','Revoked','good'],['Token extensions','Review','review']]
-  },
-  wallet:{
-    title:'Wallet investigation',subtitle:'Balance and recent signature activity',
-    label:'PUBLIC WALLET ADDRESS',address:'9aF...3uQ',
-    metrics:[['OBSERVED BALANCE','12.84 SOL','Illustrative balance'],['SIGNATURES','25','Maximum sample shown'],['ACCOUNT AGE','184 days','Example timestamp span']],
-    chart:'SAMPLED TRANSACTION OUTCOMES',note:'A limited recent sample does not establish the wallet’s full activity or owner.',
-    bars:[['Successful',72],['Failed',18],['Other',10]],
-    checks:[['Public balance','Available','good'],['Recent signatures','Sampled','good'],['Owner identity','Unknown','unknown']]
-  },
-  market:{
-    title:'Market data review',subtitle:'Available pair and liquidity snapshot',
-    label:'TOKEN MINT OR PAIR',address:'7xK...mN4',
-    metrics:[['INDEXED PAIRS','03','Illustrative sample'],['PAIR LIQUIDITY','$184.2K','Sample pool depth'],['24H VOLUME','$62.7K','Sample market volume']],
-    chart:'MARKET SOURCE COVERAGE',note:'Indexed liquidity does not establish LP lock, sellability or market depth at execution.',
-    bars:[['Pair A',55],['Pair B',29],['Pair C',16]],
-    checks:[['Pair data','Available','good'],['Liquidity value','Reported','good'],['LP lock status','Not verified','review']]
-  },
-  holders:{
-    title:'Holder distribution',subtitle:'Largest account balances and concentration',
-    label:'TOKEN MINT ADDRESS',address:'7xK...mN4',
-    metrics:[['LARGEST ACCOUNTS','20','Sample accounts'],['TOP 10 SHARE','38.4%','Illustrative concentration'],['OWNER IDENTITY','Unknown','Not beneficial owners']],
-    chart:'SUPPLY BY ACCOUNT GROUP',note:'On-chain token accounts are not the same as unique people or beneficial owners.',
-    bars:[['Largest',17],['Next 9',21.4],['Other',61.6]],
-    checks:[['Largest accounts','Available','good'],['Concentration','Calculated','good'],['Beneficial owners','Unknown','unknown']]
-  }
+token:{title:'Token investigation',subtitle:'Inspect authority and ownership signals',label:'TOKEN MINT ADDRESS',address:'7xK...mN4',chart:'OWNERSHIP DISTRIBUTION',left:'LARGEST TOKEN ACCOUNTS',right:'CONCENTRATION',metrics:[['01 / MINT AUTHORITY','Revoked','Sample token setting'],['02 / TOP 10 ACCOUNTS','38.4%','Illustrative concentration'],['03 / PAIR LIQUIDITY','$184.2K','Sample market snapshot']],signals:[['Mint authority','INSPECT','watch'],['Freeze authority','VERIFY','watch'],['Holder accounts','REVIEW','watch']],line:'M0 122 C42 111 54 90 91 100 S147 112 177 73 S230 52 266 78 S327 55 358 60 S411 30 445 42 S492 20 520 13'},
+wallet:{title:'Wallet investigation',subtitle:'Review public balance and signature activity',label:'PUBLIC WALLET ADDRESS',address:'9aF...3uQ',chart:'PUBLIC WALLET ACTIVITY',left:'RECENT SIGNATURES',right:'SAMPLED HISTORY',metrics:[['01 / OBSERVED BALANCE','12.84 SOL','Illustrative balance'],['02 / SIGNATURES','25','Maximum sample shown'],['03 / ACCOUNT STATE','Active','Example account state']],signals:[['Public balance','LOOK UP','good'],['Recent signatures','REVIEW','watch'],['Account owner','IDENTIFY','watch']],line:'M0 108 C31 108 42 72 72 83 S112 119 144 92 S179 42 210 56 S254 30 283 55 S328 79 356 52 S397 31 426 46 S488 26 520 34'},
+market:{title:'Market investigation',subtitle:'Review available pair and liquidity data',label:'TOKEN MINT OR PAIR ADDRESS',address:'7xK...mN4',chart:'MARKET ACTIVITY',left:'AVAILABLE PAIR DATA',right:'MARKET CONTEXT',metrics:[['01 / INDEXED PAIRS','03','Illustrative sample'],['02 / LIQUIDITY','$184.2K','Sample pool depth'],['03 / 24H VOLUME','$62.7K','Sample market volume']],signals:[['Pair liquidity','REVIEW','watch'],['24-hour volume','COMPARE','watch'],['Liquidity lock','VERIFY','watch']],line:'M0 92 C27 78 44 111 76 101 S119 50 151 67 S190 105 220 87 S261 44 291 61 S330 18 361 41 S408 72 438 48 S488 29 520 20'},
+holders:{title:'Holder investigation',subtitle:'Explore largest token-account balances',label:'TOKEN MINT ADDRESS',address:'7xK...mN4',chart:'LARGEST TOKEN ACCOUNTS',left:'ACCOUNT RANKING',right:'SUPPLY SNAPSHOT',metrics:[['01 / LARGEST ACCOUNTS','20','Sample accounts'],['02 / TOP 10 SHARE','38.4%','Illustrative concentration'],['03 / HOLDER CONTEXT','Review','Not beneficial owners']],signals:[['Largest accounts','INSPECT','watch'],['Concentration','REVIEW','watch'],['Owner identity','UNKNOWN','watch']],line:'M0 18 C35 21 51 29 82 34 S121 40 151 47 S187 53 216 61 S260 68 291 76 S333 79 365 90 S415 91 446 103 S488 110 520 121'}
 };
-
-const tabs=[...document.querySelectorAll('.preview-tab')];
-const panel=document.getElementById('previewPanel');
-const metricHost=document.getElementById('previewMetrics');
-const barHost=document.getElementById('previewBars');
-const checkHost=document.getElementById('previewChecks');
-const text=(id,value)=>{
-  const node=document.getElementById(id);
-  if(node)node.textContent=value;
-};
-
-function element(tag,className,value){
-  const node=document.createElement(tag);
-  if(className)node.className=className;
-  if(value!==undefined)node.textContent=value;
-  return node;
-}
-
-function renderView(key){
-  const view=views[key];
-  if(!view)return;
-  tabs.forEach(tab=>{
-    const active=tab.dataset.view===key;
-    tab.classList.toggle('is-active',active);
-    tab.setAttribute('aria-selected',String(active));
-    tab.tabIndex=active?0:-1;
-  });
-  if(panel)panel.setAttribute('aria-labelledby','tab-'+key);
-  text('previewTitle',view.title);
-  text('previewSubtitle',view.subtitle);
-  text('previewAddressLabel',view.label);
-  text('previewAddress',view.address);
-  text('previewChartTitle',view.chart);
-  text('previewChartNote',view.note);
-
-  if(metricHost){
-    const fragment=document.createDocumentFragment();
-    view.metrics.forEach(item=>{
-      const metric=element('div','preview-metric');
-      metric.append(element('span','',item[0]));
-      metric.append(element('b','',item[1]));
-      metric.append(element('small','',item[2]));
-      fragment.append(metric);
-    });
-    metricHost.replaceChildren(fragment);
-  }
-  if(barHost){
-    const fragment=document.createDocumentFragment();
-    view.bars.forEach(item=>{
-      const row=element('div','bar-row');
-      row.append(element('span','',item[0]));
-      const track=element('div','bar-track');
-      const fill=element('i');
-      fill.style.width=Math.max(0,Math.min(100,item[1]))+'%';
-      track.append(fill);
-      row.append(track);
-      row.append(element('b','',item[1].toFixed(1)+'%'));
-      fragment.append(row);
-    });
-    barHost.replaceChildren(fragment);
-  }
-  if(checkHost){
-    const fragment=document.createDocumentFragment();
-    view.checks.forEach(item=>{
-      const row=element('div','check-row');
-      row.append(element('span','',item[0]));
-      row.append(element('b','check-status status-'+item[2],item[1]));
-      fragment.append(row);
-    });
-    checkHost.replaceChildren(fragment);
-  }
-}
-
-tabs.forEach((tab,index)=>{
-  tab.addEventListener('click',()=>renderView(tab.dataset.view));
-  tab.addEventListener('keydown',event=>{
-    if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
-    event.preventDefault();
-    let next=index;
-    if(event.key==='Home')next=0;
-    else if(event.key==='End')next=tabs.length-1;
-    else if(event.key==='ArrowDown'||event.key==='ArrowRight')next=(index+1)%tabs.length;
-    else next=(index-1+tabs.length)%tabs.length;
-    tabs[next].focus();
-    renderView(tabs[next].dataset.view);
-  });
-});
+const tabs=[...document.querySelectorAll('.workspace-tab')],line=document.getElementById('previewLine'),area=document.getElementById('previewArea'),dot=document.getElementById('previewDot');
+function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value}
+function selectView(key){const v=views[key];if(!v)return;tabs.forEach(t=>{const active=t.dataset.view===key;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1});setText('previewTitle',v.title);setText('previewSubtitle',v.subtitle);setText('previewAddressLabel',v.label);setText('previewAddress',v.address+' ↗');setText('previewChartTitle',v.chart);setText('chartLeftLabel',v.left);setText('chartRightLabel',v.right);
+const metrics=document.getElementById('previewMetrics');if(metrics)metrics.innerHTML=v.metrics.map(m=>'<article class="preview-metric"><span>'+m[0]+'</span><b>'+m[1]+'</b><small>'+m[2]+'</small><i class="metric-shine"></i></article>').join('');
+const signals=document.getElementById('previewSignals');if(signals)signals.innerHTML=v.signals.map(s=>'<div class="signal-row"><span>'+s[0]+'</span><b class="signal-'+s[2]+'">'+s[1]+'</b></div>').join('');
+if(line){line.setAttribute('d',v.line);line.style.strokeDasharray='720';line.style.strokeDashoffset='720';requestAnimationFrame(()=>{line.style.transition='stroke-dashoffset 850ms cubic-bezier(.2,.75,.25,1)';line.style.strokeDashoffset='0'})}if(area)area.setAttribute('d',v.line+' L520 170 L0 170Z');const endpoint=v.line.match(/520 ([0-9.]+)/);if(dot)dot.setAttribute('cy',endpoint?endpoint[1]:'20')}
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectView(tab.dataset.view));tab.addEventListener('keydown',event=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();let next=index;if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else if(event.key==='ArrowDown'||event.key==='ArrowRight')next=(index+1)%tabs.length;else next=(index-1+tabs.length)%tabs.length;tabs[next].focus();selectView(tabs[next].dataset.view)})});
+document.querySelectorAll('.faq-question').forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.faq-item');if(!item)return;const open=item.classList.toggle('open');button.setAttribute('aria-expanded',String(open))}));
+const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver'in window&&!reduceMotion){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+const orbStage=document.getElementById('orbStage'),orbSystem=document.getElementById('orbSystem'),canTilt=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduceMotion;
+if(orbStage&&orbSystem&&canTilt){orbStage.addEventListener('pointermove',event=>{const r=orbStage.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;orbSystem.style.setProperty('--pointer-x',(x*10).toFixed(2)+'deg');orbSystem.style.setProperty('--pointer-y',(y*-7).toFixed(2)+'deg')});orbStage.addEventListener('pointerleave',()=>{orbSystem.style.setProperty('--pointer-x','0deg');orbSystem.style.setProperty('--pointer-y','0deg')})}
+const canvas=document.getElementById('particleField'),ctx=canvas&&canvas.getContext?canvas.getContext('2d',{alpha:true}):null;
+if(canvas&&ctx&&!reduceMotion){let w=0,h=0,dpr=1,particles=[],raf=0,active=!document.hidden;const pointer={x:-1000,y:-1000};function resize(){const box=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.5);w=box.width;h=box.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.max(28,Math.min(75,Math.floor(w/15)));particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.15,r:Math.random()*1.2+.35,a:Math.random()*.35+.12}))}
+function draw(){if(!active)return;ctx.clearRect(0,0,w,h);for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120&&dist>0){p.x+=dx/dist*.13;p.y+=dy/dist*.13}ctx.beginPath();ctx.fillStyle='rgba(145,237,207,'+p.a+')';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();for(let j=i+1;j<particles.length;j++){const q=particles[j],x=p.x-q.x,y=p.y-q.y,d=x*x+y*y;if(d<6800){ctx.beginPath();ctx.strokeStyle='rgba(112,205,187,'+(1-Math.sqrt(d)/82)*.12+')';ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}raf=requestAnimationFrame(draw)}
+function onVisibility(){active=!document.hidden;if(active&&!raf)draw();else if(!active){cancelAnimationFrame(raf);raf=0}}
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top});canvas.addEventListener('pointerleave',()=>{pointer.x=-1000;pointer.y=-1000});window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',onVisibility);resize();if(active)draw()}
