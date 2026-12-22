@@ -98,3 +98,36 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 .orb-stage.is-dragging .orb-system{transition:none}
 @media(max-width:600px){.orb-system{scale:.82}.orb-stage{overflow:visible}}
 @media(prefers-reduced-motion:reduce){.orb-system{animation:none!important}}
+
+
+/* Volumetric sphere surface: curved latitude/longitude lines and a defined light terminator */
+.orb-core{
+ background:
+  radial-gradient(ellipse at 29% 22%,rgba(239,255,249,.48) 0,rgba(191,255,236,.17) 10%,transparent 29%),
+  radial-gradient(ellipse at 76% 76%,rgba(0,5,13,.86) 0,rgba(2,11,19,.56) 31%,transparent 59%),
+  radial-gradient(circle at 38% 35%,#4b8580 0%,#285960 25%,#183c49 49%,#102635 68%,#07121e 88%,#030911 100%);
+ border:1px solid rgba(224,255,246,.62);
+ box-shadow:
+  inset -30px -22px 48px rgba(0,0,0,.72),
+  inset 13px 11px 31px rgba(227,255,248,.2),
+  inset 0 0 0 7px rgba(6,20,28,.12),
+  0 0 65px rgba(84,224,185,.2),
+  0 0 135px rgba(44,136,174,.12);
+}
+.core-lines{
+ opacity:.48;
+ background:
+  repeating-radial-gradient(ellipse at 50% 50%,transparent 0 17px,rgba(177,246,225,.11) 18px 18.7px,transparent 19.7px 34px);
+ mask-image:radial-gradient(ellipse at 50% 50%,#000 0 61%,transparent 75%);
+}
+.core-lines:before,.core-lines:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border:1px solid rgba(178,246,226,.19);
+ border-radius:50%;
+ pointer-events:none;
+}
+.core-lines:before{transform:scaleX(.43);border-color:rgba(191,250,232,.24);box-shadow:0 0 12px rgba(125,232,203,.06)}
+.core-lines:after{transform:scaleX(.76);border-color:rgba(158,224,222,.14)}
+.core-glint{width:132px;height:132px;left:20px;top:16px;background:radial-gradient(ellipse,rgba(239,255,249,.27),rgba(188,255,236,.08) 34%,transparent 72%);filter:blur(8px)}
