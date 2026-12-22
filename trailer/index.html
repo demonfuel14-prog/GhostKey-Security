@@ -70,10 +70,10 @@
         <aside class="desk-sidebar">
           <div class="side-kicker">RESEARCH VIEWS</div>
           <div class="desk-tabs" role="tablist" aria-label="Preview research views">
-            <button class="desk-tab" id="tab-token" type="button" data-view="token" role="tab" aria-selected="true"> <span class="tab-glyph">⌁</span> Token scan <kbd>01</kbd></button>
-            <button class="desk-tab" id="tab-wallet" type="button" data-view="wallet" role="tab" aria-selected="false" tabindex="-1"><span class="tab-glyph">⌑</span> Wallet lookup <kbd>02</kbd></button>
-            <button class="desk-tab" id="tab-market" type="button" data-view="market" role="tab" aria-selected="false" tabindex="-1"><span class="tab-glyph">◈</span> Market data <kbd>03</kbd></button>
-            <button class="desk-tab" id="tab-holders" type="button" data-view="holders" role="tab" aria-selected="false" tabindex="-1"><span class="tab-glyph">▤</span> Holder view <kbd>04</kbd></button>
+            <button class="desk-tab" id="tab-token" type="button" data-view="token" aria-controls="desk-main-panel" role="tab" aria-selected="true"> <span class="tab-glyph">⌁</span> Token scan <kbd>01</kbd></button>
+            <button class="desk-tab" id="tab-wallet" type="button" data-view="wallet" aria-controls="desk-main-panel" role="tab" aria-selected="false" tabindex="-1"><span class="tab-glyph">⌑</span> Wallet lookup <kbd>02</kbd></button>
+            <button class="desk-tab" id="tab-market" type="button" data-view="market" aria-controls="desk-main-panel" role="tab" aria-selected="false" tabindex="-1"><span class="tab-glyph">◈</span> Market data <kbd>03</kbd></button>
+            <button class="desk-tab" id="tab-holders" type="button" data-view="holders" aria-controls="desk-main-panel" role="tab" aria-selected="false" tabindex="-1"><span class="tab-glyph">▤</span> Holder view <kbd>04</kbd></button>
           </div>
           <div class="side-foot"><span>DATA MODE</span><b><i></i> READ ONLY</b><small>No wallet connection<br>or transaction signing.</small></div>
         </aside>
@@ -209,9 +209,33 @@
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-main"><a class="brand footer-brand" href="#top"><span class="brand-symbol"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3.8 29 8.5v8c0 7.3-4.6 12-11 14.7C11.6 28.5 7 23.8 7 16.5v-8L18 3.8Z" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="brand-name">GHOSTKEY<small>SECURITY INTELLIGENCE</small></span></a>
-  <p>Independent Solana security research.<br>Read-only public data. Never enter a seed phrase or private key.</p>
-  <a class="footer-app" href="https://demonfuel14-prog.github.io/GhostKey-Security/">OPEN THE APP ↗</a></div>
+  <div class="wrap footer-main">
+    <div class="footer-identity">
+      <a class="brand footer-brand" href="#top" aria-label="GhostKey back to top">
+        <span class="brand-symbol"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3.8 29 8.5v8c0 7.3-4.6 12-11 14.7C11.6 28.5 7 23.8 7 16.5v-8L18 3.8Z" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span class="brand-name">GHOSTKEY<small>SECURITY INTELLIGENCE</small></span>
+      </a>
+      <p>Independent Solana security research.<br>Read-only public data. Never enter a seed phrase or private key.</p>
+      <span class="footer-status"><i></i> PUBLIC DATA · NO WALLET CONNECTION</span>
+    </div>
+    <nav class="footer-links" aria-label="Explore GhostKey">
+      <span class="footer-label">EXPLORE</span>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#workflow">How it works</a>
+      <a href="#principles">Our approach</a>
+    </nav>
+    <nav class="footer-links" aria-label="Research information">
+      <span class="footer-label">RESEARCH</span>
+      <a href="#faq">Frequently asked questions</a>
+      <a href="#main-content">Research workspace preview</a>
+      <a href="#principles">Evidence & limitations</a>
+    </nav>
+    <div class="footer-action">
+      <span class="footer-label">READY TO TAKE A CLOSER LOOK?</span>
+      <a class="footer-app" href="https://demonfuel14-prog.github.io/GhostKey-Security/">OPEN THE APP <span>↗</span></a>
+      <small>Always verify material findings independently.</small>
+    </div>
+  </div>
   <div class="wrap footer-bottom"><span>© 2026 GHOSTKEY</span><span>INDEPENDENT SIGNALS. INFORMED DECISIONS.</span><a href="#top">BACK TO TOP ↑</a></div>
 </footer>
 <script src="assets/trailer.js" defer></script>
