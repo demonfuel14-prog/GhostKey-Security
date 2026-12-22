@@ -160,7 +160,8 @@ if(hasAnime&&!reduceMotion){
   window.anime.timeline({easing:'easeOutCubic'})
     .add({targets:'.hero-copy > *',opacity:[0,1],translateY:[12,0],duration:620,delay:window.anime.stagger(75)})
     .add({targets:'.signal-float',opacity:[0,1],translateY:[8,0],duration:520,delay:window.anime.stagger(110),offset:'-=360'})
-    .add({targets:'.orbit-one',rotate:18,duration:1800,easing:'easeInOutSine',direction:'alternate',loop:true},'-=250');
+    .add({targets:'.orbit-one',opacity:[.72,1],duration:900},'-=250');
+  window.anime({targets:'.orbit-one',rotate:18,duration:4200,direction:'alternate',loop:true,easing:'easeInOutSine'});
   window.anime({targets:'.signal-float',translateY:[0,-4],duration:2600,direction:'alternate',loop:true,easing:'easeInOutSine',delay:window.anime.stagger(280)});
 }
 
