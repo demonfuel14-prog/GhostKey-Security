@@ -216,3 +216,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 .core-label{z-index:4}
 .orb-stage.is-dragging{cursor:grabbing;touch-action:none}
 @media(max-width:620px){.orb-core{width:210px;height:210px;margin:-105px 0 0 -105px}}
+
+
+/* Static presentation: preserve the dimensional sphere, remove all object motion. */
+.orb-system{transform:none!important;animation:none!important}
+.orb-ring{animation:none!important;transform:none!important}
+.orb-core{transform:translateZ(28px)!important}
+.orb-stage{cursor:default!important;touch-action:auto!important}
+.orb-stage.is-dragging{cursor:default!important}
