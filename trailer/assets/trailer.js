@@ -16,69 +16,43 @@ tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectView(tab.datas
 document.querySelectorAll('.faq-question').forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.faq-item');if(!item)return;const open=item.classList.toggle('open');button.setAttribute('aria-expanded',String(open))}));
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver'in window&&!reduceMotion){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
-const orbStage=document.getElementById('orbStage'),orbCore=document.querySelector('.orb-core');
-if(orbStage&&orbCore){
+const orbCore=document.querySelector('.orb-core');
+if(orbCore){
  const globe=document.createElement('canvas');
  globe.className='globe-surface';
  globe.setAttribute('aria-hidden','true');
  orbCore.prepend(globe);
  const ctx=globe.getContext('2d');
- let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,activePointer=null,lastFrame=0,spinFrame=0;
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- const drawCurve=(points,alpha)=>{
-  ctx.beginPath();let drawing=false;
-  for(const p of points){
-   if(p.z>.015){const x=globe.width/2+p.x*globe.width*.475,y=globe.height/2-p.y*globe.height*.475;if(!drawing){ctx.moveTo(x,y);drawing=true}else ctx.lineTo(x,y)}
-   else drawing=false;
-  }
-  ctx.strokeStyle='rgba(185,255,235,'+alpha+')';ctx.lineWidth=Math.max(1,globe.width/245*.8);ctx.stroke();
- };
- const render=()=>{
+ const renderGlobe=()=>{
   if(!ctx)return;
   const rect=orbCore.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),size=Math.max(1,Math.round(rect.width*dpr));
   if(globe.width!==size||globe.height!==size){globe.width=size;globe.height=size}
   const w=globe.width,h=globe.height,cx=w/2,cy=h/2,r=w*.475;
-  ctx.clearRect(0,0,w,h);
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+  ctx.clearRect(0,0,w,h);ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
   const light=ctx.createRadialGradient(cx-r*.34,cy-r*.42,r*.025,cx,cy,r*1.18);
-  light.addColorStop(0,'rgba(210,255,239,.13)');light.addColorStop(.42,'rgba(86,210,178,.035)');light.addColorStop(.78,'rgba(1,8,17,.25)');light.addColorStop(1,'rgba(0,3,10,.76)');
+  light.addColorStop(0,'rgba(210,255,239,.16)');light.addColorStop(.42,'rgba(86,210,178,.045)');light.addColorStop(.78,'rgba(1,8,17,.25)');light.addColorStop(1,'rgba(0,3,10,.76)');
   ctx.fillStyle=light;ctx.fillRect(0,0,w,h);
-  const rotate=p=>{
-   const x=p.x*Math.cos(yaw)+p.z*Math.sin(yaw),z=-p.x*Math.sin(yaw)+p.z*Math.cos(yaw);
-   return{x,y:p.y*Math.cos(pitch)-z*Math.sin(pitch),z:p.y*Math.sin(pitch)+z*Math.cos(pitch)};
+  const curve=(points,alpha)=>{
+   ctx.beginPath();let drawing=false;
+   for(const p of points){if(p.z>.015){const x=cx+p.x*r,y=cy-p.y*r;if(!drawing){ctx.moveTo(x,y);drawing=true}else ctx.lineTo(x,y)}else drawing=false}
+   ctx.strokeStyle='rgba(185,255,235,'+alpha+')';ctx.lineWidth=Math.max(1,w/245*.8);ctx.stroke();
   };
   for(let lat=-60;lat<=60;lat+=30){
    const a=lat*Math.PI/180,points=[];
-   for(let n=0;n<=240;n++){const lon=n/240*Math.PI*2;points.push(rotate({x:Math.cos(a)*Math.sin(lon),y:Math.sin(a),z:Math.cos(a)*Math.cos(lon)}))}
-   drawCurve(points,lat===0?.24:.13);
+   for(let n=0;n<=240;n++){const lon=n/240*Math.PI*2;points.push({x:Math.cos(a)*Math.sin(lon),y:Math.sin(a),z:Math.cos(a)*Math.cos(lon)})}
+   curve(points,lat===0?.2:.105);
   }
   for(let lon=0;lon<180;lon+=30){
    const a=lon*Math.PI/180,points=[];
-   for(let n=0;n<=240;n++){const lat=(n/240-.5)*Math.PI;points.push(rotate({x:Math.cos(lat)*Math.sin(a),y:Math.sin(lat),z:Math.cos(lat)*Math.cos(a)}))}
-   drawCurve(points,.2);
+   for(let n=0;n<=240;n++){const lat=(n/240-.5)*Math.PI;points.push({x:Math.cos(lat)*Math.sin(a),y:Math.sin(lat),z:Math.cos(lat)*Math.cos(a)})}
+   curve(points,.16);
   }
   const edge=ctx.createRadialGradient(cx-r*.1,cy-r*.12,r*.68,cx,cy,r);
   edge.addColorStop(0,'rgba(0,0,0,0)');edge.addColorStop(.76,'rgba(0,0,0,.02)');edge.addColorStop(1,'rgba(0,4,12,.72)');
-  ctx.fillStyle=edge;ctx.fillRect(0,0,w,h);
-  ctx.restore();
+  ctx.fillStyle=edge;ctx.fillRect(0,0,w,h);ctx.restore();
  };
- const spin=now=>{
-  if(document.hidden){spinFrame=0;lastFrame=0;return}
-  if(!dragging&&lastFrame){const dt=Math.min(now-lastFrame,40);yaw+=dt*.00016;render()}
-  lastFrame=now;spinFrame=requestAnimationFrame(spin);
- };
- const startSpin=()=>{if(!reduceMotion&&!document.hidden&&!spinFrame){lastFrame=0;spinFrame=requestAnimationFrame(spin)}};
- const stopSpin=()=>{if(spinFrame){cancelAnimationFrame(spinFrame);spinFrame=0}lastFrame=0};
- const stopDrag=()=>{if(!dragging)return;dragging=false;orbStage.classList.remove('is-dragging');if(activePointer!==null&&orbStage.hasPointerCapture(activePointer)){try{orbStage.releasePointerCapture(activePointer)}catch{}}activePointer=null;startSpin()};
- orbStage.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;stopSpin();dragging=true;activePointer=event.pointerId;lastX=event.clientX;lastY=event.clientY;orbStage.classList.add('is-dragging');orbStage.setPointerCapture(event.pointerId)});
- orbStage.addEventListener('pointermove',event=>{if(!dragging||event.pointerId!==activePointer)return;yaw+=(event.clientX-lastX)*.012;pitch=clamp(pitch+(event.clientY-lastY)*.012,-1.35,1.35);lastX=event.clientX;lastY=event.clientY;render()});
- orbStage.addEventListener('pointerup',stopDrag);orbStage.addEventListener('pointercancel',stopDrag);
- orbStage.addEventListener('lostpointercapture',()=>{if(dragging){dragging=false;orbStage.classList.remove('is-dragging');activePointer=null;startSpin()}});
- orbStage.addEventListener('keydown',event=>{const step=event.shiftKey?.35:.16;let handled=true;if(event.key==='ArrowLeft')yaw-=step;else if(event.key==='ArrowRight')yaw+=step;else if(event.key==='ArrowUp')pitch=clamp(pitch-step,-1.35,1.35);else if(event.key==='ArrowDown')pitch=clamp(pitch+step,-1.35,1.35);else if(event.key==='Home'){yaw=0;pitch=0}else handled=false;if(handled){event.preventDefault();render();startSpin()}});
- orbStage.addEventListener('dblclick',()=>{yaw=0;pitch=0;render();startSpin()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpin();else startSpin()});
- window.addEventListener('resize',render);
- render();startSpin();
+ renderGlobe();
+ window.addEventListener('resize',renderGlobe,{passive:true});
 }
 
 const canvas=document.getElementById('particleField'),ctx=canvas&&canvas.getContext?canvas.getContext('2d',{alpha:true}):null;
