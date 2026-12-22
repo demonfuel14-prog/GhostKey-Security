@@ -133,7 +133,7 @@ $('watchMint').addEventListener('keydown',e=>{if(e.key==='Enter')addWatchToken()
 $('liqMint').addEventListener('keydown',e=>{if(e.key==='Enter')checkLiquidity()});
 $('compareMints').addEventListener('keydown',e=>{if(e.key==='Enter')compareTokens()});
 $('startAlerts').addEventListener('click',startWatch);$('stopAlerts').addEventListener('click',stopWatch);$('makeReport').addEventListener('click',createReport);
-$('downloadReport').addEventListener('click',()=>{const t=reportText();if(!t){show('reportResult','<span class="warn">Scan a token first.</span>');return}const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.href=u;a.download='ghostkey-security-report.txt';a.click();URL.revokeObjectURL(u)});
+$('downloadReport').addEventListener('click',()=>{const t=reportText();if(!t){show('reportResult','<span class="warn">Scan a token first.</span>');return}const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.href=u;a.download='ghostkey-security-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 renderWatch();
 renderScanHistory();
 // Shared report links contain a fixed, encoded snapshot. Render it on arrival.
