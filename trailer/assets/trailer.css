@@ -131,3 +131,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 .core-lines:before{transform:scaleX(.43);border-color:rgba(191,250,232,.24);box-shadow:0 0 12px rgba(125,232,203,.06)}
 .core-lines:after{transform:scaleX(.76);border-color:rgba(158,224,222,.14)}
 .core-glint{width:132px;height:132px;left:20px;top:16px;background:radial-gradient(ellipse,rgba(239,255,249,.27),rgba(188,255,236,.08) 34%,transparent 72%);filter:blur(8px)}
+
+
+/* Keep the globe's spherical silhouette independent of the orbit rig's tilt.
+   The surrounding orbital rings still rotate in 3D; the sphere counter-rotates
+   so it never collapses into an edge-on flat disc. */
+.orb-core{
+ transform:rotateY(calc(var(--pointer-x, 0deg) * -1)) rotateX(calc(var(--pointer-y, 0deg) * -1)) translateZ(28px);
+ transform-style:preserve-3d;
+ border-radius:50%;
+ aspect-ratio:1;
+}
+/* Curved meridians and latitude bands make the surface read as a globe. */
+.core-lines{
+ background:
+  repeating-linear-gradient(0deg,transparent 0 19px,rgba(177,246,225,.105) 20px 20.8px,transparent 22px 38px),
+  repeating-linear-gradient(90deg,transparent 0 22px,rgba(177,246,225,.105) 23px 23.8px,transparent 25px 44px);
+ mask-image:radial-gradient(circle at 50% 50%,#000 0 55%,transparent 74%);
+ opacity:.42;
+}
+.core-lines:before{transform:scaleX(.42);border-color:rgba(191,250,232,.28)}
+.core-lines:after{transform:scaleX(.76);border-color:rgba(158,224,222,.2)}
