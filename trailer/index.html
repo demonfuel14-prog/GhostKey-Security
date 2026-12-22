@@ -23,6 +23,79 @@ header{height:78px;border-bottom:1px solid #1c2a33;display:flex;align-items:cent
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:43px;padding:70px 0}.hero-copy{max-width:650px}.product{max-width:720px;width:100%}.sectionhead,.process{grid-template-columns:1fr;gap:25px}.process{gap:36px}.navlinks{gap:16px}}
 @media(max-width:580px){.wrap{width:calc(100% - 32px)}header{height:67px}.navlinks,.network{display:none}.hero{padding:58px 0 56px}h1{font-size:54px}.lead{font-size:14px}.productbody{grid-template-columns:86px 1fr;min-height:300px}.sidenav{padding:14px 6px}.sidebrand{font-size:7px}.sideitem{font-size:8px;padding:8px 5px}.workarea{padding:13px 10px}.worktitle{font-size:12px}.summary{padding:7px}.summary small{font-size:7px}.summary strong{font-size:10px}.summary em{font-size:7px}.detailrow{font-size:8px}.featuregrid{grid-template-columns:1fr}.section{padding:70px 0}.sectionhead{margin-bottom:27px}.principle{padding:23px}.final{padding:76px 0}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Refined editorial palette — deliberately avoids the default neon/AI SaaS look */
+:root{
+ color-scheme:light;
+ --bg:#f2f0e9;--panel:#ffffff;--panel2:#e9e7df;--line:#d7d4ca;
+ --text:#20221f;--muted:#666a63;--soft:#454a43;
+ --mint:#a0523b;--mint2:#843e2c;--blue:#777d79;--amber:#a0523b;
+}
+body{background:#f2f0e9;color:#20221f}
+header{border-bottom-color:#d7d4ca}
+.mark{border-color:#c8b9ad;color:#a0523b;background:#ebe5dc}
+.navlinks{color:#666a63}
+.navlinks a:hover,.footer a:hover{color:#a0523b}
+.network{color:#777d74}
+.network:before{background:#a0523b}
+.navcta{border-color:#c9c4b8;color:#292c27}
+.navcta:hover{background:#e8e3d9;border-color:#a0523b}
+.hero:before{background:radial-gradient(ellipse at 40% 45%,#d9d1c555,transparent 68%)}
+.eyebrow{color:#a0523b}
+.eyebrow:before{background:#a0523b}
+h1 span{color:#a0523b}
+.lead{color:#5f655f}
+.btn.primary{background:#242722;color:#f7f5ef}
+.btn.primary:hover{background:#a0523b;color:#fff}
+.btn.ghost{border-color:#c9c6bc;color:#30332e}
+.btn.ghost:hover{border-color:#a0523b;background:#e9e5dc}
+.fineprint{color:#777b73}
+.product{border-color:#343a35;background:#171b18;box-shadow:0 18px 48px #24251f1c}
+.product:after{background:linear-gradient(135deg,#ffffff06,transparent 34%)}
+.window{border-bottom-color:#343a35;color:#a2a69e}
+.windowdots i{background:#62675f}
+.sidenav{background:#131713;border-right-color:#343a35}
+.sidebrand{color:#e8e8df}
+.sideitem{color:#a2a69e}
+.sideitem.active{background:#30251f;color:#d99a7e}
+.workarea{color:#e8e8df}
+.worksub{color:#a2a69e}
+.label{border-color:#775344;color:#d99a7e}
+.inputmock{border-color:#3b423b;background:#111511;color:#a2a69e}
+.inputmock b{color:#e4e5dc}
+.summary{background:#202520;border-color:#3a423a}
+.summary small{color:#a2a69e}
+.summary em{color:#d99a7e}
+.details{border-color:#3a423a}
+.detailhead{color:#a2a69e;border-bottom-color:#3a423a}
+.detailrow{color:#b9beb5}
+.detailrow b{color:#ecece4}
+.productcaption{color:#777b73}
+.proofbar{border-color:#d7d4ca}
+.proofitem{color:#666a63}
+.proofitem b{color:#a0523b}
+.section{border-bottom-color:#d7d4ca}
+.sectionhead p{color:#666a63}
+.feature{background:#faf9f5;border-color:#d7d4ca}
+.feature:hover{border-color:#b58a78}
+.featuretop{color:#a0523b}
+.featuretop span:last-child{color:#8a8d84}
+.feature h3{color:#252823}
+.feature p{color:#666a63}
+.steps{border-top-color:#d7d4ca}
+.step{border-bottom-color:#d7d4ca}
+.stepnum{color:#a0523b}
+.step p{color:#666a63}
+.principle{background:#e9e6dd;border-color:#d2c9bc}
+.principle p{color:#5f655e}
+.caveat{background:#eee5dd;border-left-color:#a0523b;color:#755447}
+.final p{color:#666a63}
+.footer{border-top-color:#d7d4ca;color:#777b73}
+.footer a{color:#343832}
+@media(max-width:580px){
+ .product{box-shadow:0 12px 32px #24251f18}
+}
+
 </style>
 </head>
 <body>
