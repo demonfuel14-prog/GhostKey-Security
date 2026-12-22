@@ -135,4 +135,44 @@ renderScanHistory();
 $('clearHistory').addEventListener('click',()=>{if(confirm('Clear locally saved scan history on this device?')){localStorage.removeItem(SCAN_HISTORY_KEY);renderScanHistory()}});
 
 // Dashboard tabs: keep each tool group in its own compact view.
-document.querySelectorAll('.tab-btn').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.tab;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.toggle('active',panel.id==='tab-'+target));}));
+const tabButtons=[...document.querySelectorAll('.tab-btn')];
+const tabPanels=[...document.querySelectorAll('.tab-panel')];
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasAnime=typeof window.anime==='function';
+
+function revealPanel(panel){
+  if(!hasAnime||reduceMotion)return;
+  window.anime.set(panel,{opacity:0,translateY:9});
+  window.anime({targets:panel,opacity:[0,1],translateY:[9,0],duration:360,easing:'easeOutCubic'});
+}
+tabButtons.forEach(button=>button.addEventListener('click',()=>{
+  const target=button.dataset.tab;
+  tabButtons.forEach(b=>b.classList.toggle('active',b===button));
+  tabPanels.forEach(panel=>{
+    const active=panel.id==='tab-'+target;
+    panel.classList.toggle('active',active);
+    if(active)revealPanel(panel);
+  });
+}));
+
+// Anime.js adds restrained editorial motion to the existing signal illustration.
+if(hasAnime&&!reduceMotion){
+  window.anime.timeline({easing:'easeOutCubic'})
+    .add({targets:'.hero-copy > *',opacity:[0,1],translateY:[12,0],duration:620,delay:window.anime.stagger(75)})
+    .add({targets:'.signal-float',opacity:[0,1],translateY:[8,0],duration:520,delay:window.anime.stagger(110),offset:'-=360'})
+    .add({targets:'.orbit-one',rotate:18,duration:1800,easing:'easeInOutSine',direction:'alternate',loop:true},'-=250');
+  window.anime({targets:'.signal-float',translateY:[0,-4],duration:2600,direction:'alternate',loop:true,easing:'easeInOutSine',delay:window.anime.stagger(280)});
+}
+
+// Give newly rendered evidence panels a quiet entrance without changing their content.
+if(hasAnime&&!reduceMotion){
+  document.querySelectorAll('.result').forEach(node=>{
+    const observer=new MutationObserver(()=>{
+      if(node.classList.contains('show')){
+        window.anime.remove(node);
+        window.anime({targets:node,opacity:[0,1],translateY:[5,0],duration:240,easing:'easeOutQuad'});
+      }
+    });
+    observer.observe(node,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
+  });
+}
