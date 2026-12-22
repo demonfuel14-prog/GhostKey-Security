@@ -224,3 +224,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 .orb-core{transform:translateZ(28px)!important}
 .orb-stage{cursor:default!important;touch-action:auto!important}
 .orb-stage.is-dragging{cursor:default!important}
+
+
+/* Preserve the original 3D ring angles while keeping every ring stationary. */
+.orb-ring{animation:none!important}
+.ring-horizontal{transform:rotateX(70deg) rotateZ(-24deg)!important}
+.ring-tilt{transform:rotateX(62deg) rotateY(29deg) rotateZ(48deg)!important}
+.ring-vertical{transform:rotateY(72deg) rotateX(21deg)!important}
