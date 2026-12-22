@@ -49,3 +49,51 @@ if(canvas&&ctx&&!reduceMotion){let w=0,h=0,dpr=1,particles=[],raf=0,active=!docu
 function draw(){if(!active)return;ctx.clearRect(0,0,w,h);for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120&&dist>0){p.x+=dx/dist*.13;p.y+=dy/dist*.13}ctx.beginPath();ctx.fillStyle='rgba(145,237,207,'+p.a+')';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();for(let j=i+1;j<particles.length;j++){const q=particles[j],x=p.x-q.x,y=p.y-q.y,d=x*x+y*y;if(d<6800){ctx.beginPath();ctx.strokeStyle='rgba(112,205,187,'+(1-Math.sqrt(d)/82)*.12+')';ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}raf=requestAnimationFrame(draw)}
 function onVisibility(){active=!document.hidden;if(active&&!raf)draw();else if(!active){cancelAnimationFrame(raf);raf=0}}
 canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top});canvas.addEventListener('pointerleave',()=>{pointer.x=-1000;pointer.y=-1000});window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',onVisibility);resize();if(active)draw()}
+
+
+// Motion pass: restrained, purposeful movement layered onto the existing trailer.
+(function(){
+ const motion=window.anime;
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(typeof motion!=='function'||reduce)return;
+ const hero=document.querySelector('.hero');
+ const orb=document.querySelector('.orb-system');
+ const rings=document.querySelectorAll('.orb-ring');
+ const floatCards=document.querySelectorAll('.float-card');
+ if(hero){
+  motion.timeline({easing:'easeOutCubic'})
+   .add({targets:'.hero-copy .eyebrow',opacity:[0,1],translateY:[12,0],duration:650})
+   .add({targets:'.hero-copy h1',opacity:[0,1],translateY:[24,0],duration:850},'-=420')
+   .add({targets:'.hero-copy .hero-lead',opacity:[0,1],translateY:[15,0],duration:650},'-=520')
+   .add({targets:'.hero-copy .hero-actions, .hero-copy .hero-assurances',opacity:[0,1],translateY:[12,0],duration:600,delay:motion.stagger(100)},'-=420')
+   .add({targets:'.hero-visual',opacity:[0,1],translateY:[20,0],duration:950},'-=800');
+ }
+ if(orb&&rings.length){
+  motion({targets:rings[0],rotateZ:360,duration:52000,easing:'linear',loop:true});
+  motion({targets:rings[1],rotateZ:-360,duration:68000,easing:'linear',loop:true});
+  motion({targets:rings[2],rotateY:360,duration:82000,easing:'linear',loop:true});
+  motion({targets:orb,scale:[.985,1],duration:1800,direction:'alternate',easing:'easeInOutSine',loop:true});
+ }
+ if(floatCards.length){
+  motion({targets:floatCards,opacity:[0,1],translateY:[18,0],scale:[.97,1],delay:motion.stagger(180,{start:550}),duration:850,easing:'easeOutCubic'});
+ }
+ // Animate chart traces only when the interactive workspace enters view.
+ const chart=document.querySelector('.preview-chart');
+ if(chart&&'IntersectionObserver'in window){
+  const chartObserver=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){
+    const trace=document.querySelector('#previewLine');
+    if(trace){const length=trace.getTotalLength();trace.style.strokeDasharray=length;trace.style.strokeDashoffset=length;motion({targets:trace,strokeDashoffset:[length,0],duration:1450,easing:'easeInOutSine'});}
+    chartObserver.disconnect();
+   }
+  },{threshold:.35});
+  chartObserver.observe(chart);
+ }
+ // Give each feature row a clean, single entrance as it scrolls into view.
+ const featureObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  motion({targets:entry.target,opacity:[0,1],translateY:[22,0],duration:720,easing:'easeOutCubic'});
+  featureObserver.unobserve(entry.target);
+ }),{threshold:.16});
+ document.querySelectorAll('.feature-card').forEach(card=>{card.style.opacity='0';featureObserver.observe(card)});
+})();
